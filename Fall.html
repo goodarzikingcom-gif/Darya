@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Half a Year With You | Darya ❄️🕯️</title>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #0f172a 0%, #1e1b4b 45%, #2e1065 80%, #3b0764 100%);
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      overflow-x: hidden;
+      position: relative;
+      padding-bottom: 35px;
+    }
+
+    /* دانه‌های نور و برف در پس‌زمینه با CSS خالص */
+    .snow-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: 
+        radial-gradient(2px 2px at 40px 60px, rgba(255, 255, 255, 0.7), transparent),
+        radial-gradient(1.5px 1.5px at 140px 220px, rgba(254, 205, 211, 0.6), transparent),
+        radial-gradient(2px 2px at 280px 110px, rgba(186, 230, 253, 0.8), transparent),
+        radial-gradient(2.5px 2.5px at 420px 380px, rgba(255, 255, 255, 0.7), transparent),
+        radial-gradient(1.5px 1.5px at 600px 190px, rgba(253, 186, 116, 0.6), transparent),
+        radial-gradient(2px 2px at 780px 310px, rgba(255, 255, 255, 0.8), transparent);
+      background-size: 850px 700px;
+      opacity: 0.6;
+      z-index: 1;
+    }
+
+    /* پلیر دو ترکه اختصاصی */
+    .audio-player {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 100;
+    }
+
+    .player-container {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .music-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fbcfe8;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      transition: all 0.25s ease;
+    }
+
+    .music-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    /* استایل دکمه هنگام فعال بودن و پخش آهنگ */
+    .music-btn.active {
+      background: linear-gradient(135deg, #f43f5e, #db2777);
+      border-color: #f472b6;
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(244, 63, 94, 0.6);
+    }
+
+    /* هدر */
+    header {
+      text-align: center;
+      padding-top: 65px;
+      padding-inline: 16px;
+      z-index: 10;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(244, 114, 182, 0.35);
+      color: #f472b6;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      box-shadow: 0 0 20px rgba(244, 114, 182, 0.2);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 6vw, 48px);
+      font-weight: 900;
+      background: linear-gradient(90deg, #fed7aa 0%, #f472b6 50%, #bae6fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 14px;
+      color: rgba(248, 250, 252, 0.75);
+      max-width: 540px;
+      margin: 0 auto;
+      line-height: 1.7;
+      font-weight: 400;
+    }
+
+    /* کانتینر اصلی */
+    .container {
+      width: 100%;
+      max-width: 640px;
+      padding-inline: 20px;
+      margin-block: 25px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-items: center;
+    }
+    /* کارت شیشه‌ای اصلی */
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1.5px solid rgba(244, 114, 182, 0.25);
+      border-radius: 28px;
+      padding: 32px 24px;
+      width: 100%;
+      box-shadow: 0 15px 45px rgba(0, 0, 0, 0.4);
+      text-align: center;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .hero-icon {
+      font-size: 58px;
+      user-select: none;
+      display: inline-block;
+      cursor: pointer;
+      transition: transform 0.25s;
+      animation: gentleGlow 3.5s ease-in-out infinite;
+    }
+    .hero-icon:hover {
+      transform: scale(1.18);
+    }
+
+    @keyframes gentleGlow {
+      0%, 100% { transform: translateY(0); filter: drop-shadow(0 0 15px rgba(253, 186, 116, 0.4)); }
+      50% { transform: translateY(-7px); filter: drop-shadow(0 0 25px rgba(244, 114, 182, 0.7)); }
+    }
+
+    .card-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      margin-top: 12px;
+      margin-bottom: 10px;
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: rgba(248, 250, 252, 0.85);
+      line-height: 1.8;
+      margin-bottom: 24px;
+      font-weight: 300;
+    }
+
+    .action-btn {
+      background: linear-gradient(135deg, #f43f5e 0%, #db2777 50%, #9333ea 100%);
+      color: #ffffff;
+      border: none;
+      padding: 13px 34px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(219, 39, 119, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .action-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(219, 39, 119, 0.6);
+    }
+
+    .quote-box {
+      margin-top: 22px;
+      padding: 15px 20px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px dashed rgba(244, 114, 182, 0.35);
+      border-radius: 20px;
+      font-size: 13.5px;
+      color: #fed7aa;
+      font-style: italic;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.6;
+    }
+
+    /* تایم‌لاین فصول */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      width: 100%;
+    }
+
+    .time-node {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      padding: 16px 10px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .node-icon {
+      font-size: 24px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .node-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #fbcfe8;
+    }
+
+    .node-sub {
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, 0.55);
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="snow-overlay"></div>
+
+  <!-- موزیک پلیر دو ترکه -->
+  <div class="audio-player">
+    <audio id="audio1" loop>
+      <source src="fall.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="audio2" loop>
+      <source src="falll.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="player-container">
+      <button id="btn-track1" class="music-btn" onclick="playTrack(1)">
+        <span id="icon-track1">☀️</span>
+        <span id="text-track1">Song1</span>
+      </button>
+
+      <button id="btn-track2" class="music-btn" onclick="playTrack(2)">
+        <span id="icon-track2">🍂</span>
+        <span id="text-track2">Song2</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- هدر -->
+  <header>
+    <span class="badge">Half a Year • 180 Days of Us 🕯️</span>
+    <h1>Six Months With My Darya 🌊✨</h1>
+    <p>We started beneath the golden summer sun, walked hand in hand through the falling autumn leaves, and now every cold wind only brings us closer.</p>
+  </header>
+  <!-- کارت اصلی تعاملی -->
+  <div class="container">
+    <div class="card">
+      <div class="hero-icon" onclick="celebrate()">🕯️✨</div>
+      <h2 class="card-title">Two Seasons Down, Forever to Go</h2>
+      <p class="card-desc">
+        Half a year ago, you stepped quietly into my world. Today, looking back at our summer warmth and golden autumn strolls, I know one thing for certain: no matter how cold the winter gets outside, my soul is completely safe with you.
+      </p>
+
+      <button class="action-btn" onclick="celebrate()">Unfold Our Story ✨</button>
+
+      <div id="quote-display" class="quote-box">
+        "Six months of learning that you are my favorite season of all."
+      </div>
+    </div>
+
+    <!-- تایم‌لاین ۳ فصل -->
+    <div class="timeline">
+      <div class="time-node">
+        <span class="node-icon">☀️</span>
+        <div class="node-title">Summer Spark</div>
+        <div class="node-sub">Where it all began</div>
+      </div>
+      <div class="time-node">
+        <span class="node-icon">🍂</span>
+        <div class="node-title">Golden Autumn</div>
+        <div class="node-sub">Walking by your side</div>
+      </div>
+      <div class="time-node">
+        <span class="node-icon">❄️</span>
+        <div class="node-title">Winter Calm</div>
+        <div class="node-sub">Safe in your warmth</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // پیام‌های ۶ ماهگی
+    const memories = [
+      "Six months ago, you walked into my life and made every season softer.",
+      "We watched summer fade and autumn fall, yet my love for you only grew deeper.",
+      "Darya, you are the stillness in my storms and the warmest fire in my winter.",
+      "180 days of you being the sweetest, most comforting part of my everyday life.",
+      "Two seasons have passed by your side; I cannot wait for a lifetime more. 🌊🕯️💖"
+    ];
+
+    let memoryIndex = 0;
+
+    function celebrate() {
+      memoryIndex = (memoryIndex + 1) % memories.length;
+      document.getElementById('quote-display').innerText = memories[memoryIndex];
+
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 55,
+          spread: 70,
+          origin: { y: 0.65 },
+          colors: ['#38bdf8', '#f43f5e', '#fed7aa', '#c084fc', '#ffffff']
+        });
+      }
+    }
+
+    // کنترل پلیر دو آهنگه (بدون تداخل صدا)
+    const audio1 = document.getElementById('audio1');
+    const audio2 = document.getElementById('audio2');
+    const btn1 = document.getElementById('btn-track1');
+    const btn2 = document.getElementById('btn-track2');
+    const icon1 = document.getElementById('icon-track1');
+    const icon2 = document.getElementById('icon-track2');
+
+    let activeTrack = 0;
+
+    function playTrack(trackNumber) {
+      if (trackNumber === 1) {
+        if (activeTrack === 1) {
+          audio1.pause();
+          activeTrack = 0;
+          btn1.classList.remove('active');
+          icon1.innerText = '☀️';
+        } else {
+          audio2.pause();
+          btn2.classList.remove('active');
+          icon2.innerText = '🍂';
+
+          audio1.play().then(() => {
+            activeTrack = 1;
+            btn1.classList.add('active');
+            icon1.innerText = '⏸️';
+          }).catch(() => {
+            alert('Please place a file named "song1.mp3" in the same folder!');
+          });
+        }
+      } else if (trackNumber === 2) {
+        if (activeTrack === 2) {
+          audio2.pause();
+          activeTrack = 0;
+          btn2.classList.remove('active');
+          icon2.innerText = '🍂';
+        } else {
+          audio1.pause();
+          btn1.classList.remove('active');
+          icon1.innerText = '☀️';
+
+          audio2.play().then(() => {
+            activeTrack = 2;
+            btn2.classList.add('active');
+            icon2.innerText = '⏸️';
+          }).catch(() => {
+            alert('Please place a file named "song2.mp3" in the same folder!');
+          });
+        }
+      }
+    }
+  </script>
+</body>
+</html>
